@@ -1,9 +1,7 @@
 cmake_minimum_required(VERSION 4.2)
 project(CMS)
 
-set(CMAKE_CXX_STANDARD 20)
-
-add_executable(CMS main.cpp
+set(CORE_SOURCES
         Component.cpp
         Component.h
         Format.cpp
@@ -23,6 +21,31 @@ add_executable(CMS main.cpp
         CommandLineInterface.cpp
         CommandLineInterface.h)
 
+add_executable(CMS main.cpp ${CORE_SOURCES})
+
+# GoogleTest requires at least C++17
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+include(FetchContent)
+FetchContent_Declare(
+        googletest
+        URL https://github.com/google/googletest/archive/03597a01ee50ed33e9dfd640b249b4be3799d395.zip
+)
+# For Windows: Prevent overriding the parent project's compiler/linker settings
+set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(googletest)
+
+enable_testing()
+
+add_executable(tests Tests/tests.cpp ${CORE_SOURCES})
+target_include_directories(tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(tests GTest::gtest_main)
+
+include(GoogleTest)
+gtest_discover_tests(tests)
+
 if (MINGW)
     target_link_options(CMS PRIVATE -static)
+    target_link_options(CMS_tests PRIVATE -static)
 endif()
