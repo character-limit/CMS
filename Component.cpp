@@ -1,6 +1,7 @@
 #include "Component.h"
 
 #include <cmath>
+#include <stdexcept>
 
 #include "Format.h"
 

@@ -1,6 +1,10 @@
 cmake_minimum_required(VERSION 4.2)
 project(CMS)
 
+# GoogleTest requires at least C++17
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
 set(CORE_SOURCES
         Component.cpp
         Component.h
@@ -23,10 +27,6 @@ set(CORE_SOURCES
 
 add_executable(CMS main.cpp ${CORE_SOURCES})
 
-# GoogleTest requires at least C++17
-set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
 include(FetchContent)
 FetchContent_Declare(
         googletest
@@ -47,5 +47,5 @@ gtest_discover_tests(tests)
 
 if (MINGW)
     target_link_options(CMS PRIVATE -static)
-    target_link_options(CMS_tests PRIVATE -static)
+    target_link_options(tests PRIVATE -static)
 endif()
