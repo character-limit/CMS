@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Component.h"
+#include "Range.h"
 #include <optional>
 #include <string>
 
@@ -10,10 +11,8 @@ public:
     //CONSTANTS
     static constexpr Hours kServiceInterval{2000.0};
 
-    static constexpr double kMinValidPressure = 0.0;
-    static constexpr double kMaxValidPressure = 4000.0;
-    static constexpr double kMinValidFluidTemperature = -50.0;
-    static constexpr double kMaxValidFluidTemperature = 150.0;
+    static constexpr Range kValidPressure{0.0, 4000.0};
+    static constexpr Range kValidFluidTemp{-50.0, 150.0};
 
     static constexpr double kMinNormalPressure = 2500.0;
     static constexpr double kMaxNormalFluidTemperature = 100.0;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Component.h"
+#include "Range.h"
 #include <optional>
 #include <string>
 
@@ -9,8 +10,7 @@ class LandingGearComponent : public Component
 public:
     static constexpr Hours kServiceInterval{3000.0};
 
-    static constexpr double kMinValidTyrePressure = 0.0;
-    static constexpr double kMaxValidTyrePressure = 250.0;
+    static constexpr Range kValidTyrePressure{0.0, 250.0};
 
     static constexpr double kMinNormalTyrePressure = 180.0;
     static constexpr long int kCycleLimit = 10000;

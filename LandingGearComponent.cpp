@@ -86,8 +86,5 @@ void LandingGearComponent::validateCycles(const long int cycles)
 
 void LandingGearComponent::validateTyrePressure(const double tyrePressure)
 {
-    if (!std::isfinite(tyrePressure) || tyrePressure < kMinValidTyrePressure || tyrePressure > kMaxValidTyrePressure)
-    {
-        throw std::out_of_range("Tyre Pressure Must Be a Finite Number Between " + formatNumber(kMinValidTyrePressure) + " psi and " + formatNumber(kMaxValidTyrePressure) + " psi");
-    }
+    kValidTyrePressure.validate(tyrePressure, "Tyre Pressure", "psi");
 }

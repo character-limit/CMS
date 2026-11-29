@@ -23,9 +23,13 @@ set(CORE_SOURCES
         Parser.cpp
         Parser.h
         CommandLineInterface.cpp
-        CommandLineInterface.h)
+        CommandLineInterface.h
+        Range.cpp
+        Range.h)
 
-add_executable(CMS main.cpp ${CORE_SOURCES})
+add_executable(CMS main.cpp ${CORE_SOURCES}
+        Range.cpp
+        Range.h)
 
 include(FetchContent)
 FetchContent_Declare(
@@ -38,7 +42,9 @@ FetchContent_MakeAvailable(googletest)
 
 enable_testing()
 
-add_executable(tests Tests/tests.cpp ${CORE_SOURCES})
+add_executable(tests Tests/tests.cpp ${CORE_SOURCES}
+        Range.cpp
+        Range.h)
 target_include_directories(tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(tests GTest::gtest_main)
 

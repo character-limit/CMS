@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Component.h"
+#include "Range.h"
 #include <optional>
 #include <string>
 
@@ -10,10 +11,9 @@ public:
     //CONSTANTS
     static constexpr Hours kServiceInterval{2000.0}; //service hrs
 
-    static constexpr double kMinValidOilTemp = -20.0; //valid data range - treat as erroneous misreadings outside.
-    static constexpr double kMaxValidOilTemp= 300.0;
-    static constexpr double kMinValidOilPressure = 0.0;
-    static constexpr double kMaxValidOilPressure = 160.0;
+
+    static constexpr Range kValidOilTemp{-20.0, 300.0}; //valid data range - treat as erroneous misreadings outside.
+    static constexpr Range kValidOilPressure{0.0, 160.0};
 
     static constexpr double kMaxNormalOilTemp = 150.0; //range of maintenance alerts
     static constexpr double kMinNormalOilPressure = 25.0;

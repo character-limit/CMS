@@ -78,15 +78,9 @@ void HydraulicPump::assessSpecific(StatusReport& report) const
 //validation
 void HydraulicPump::validatePressure(const double pressure)
 {
-    if (!std::isfinite(pressure) || pressure < kMinValidPressure || pressure > kMaxValidPressure)
-    {
-        throw std::out_of_range("Pressure Must Be a Finite Number Between " + formatNumber(kMinValidPressure) + " psi and " + formatNumber(kMaxValidPressure) + " psi");
-    }
+    kValidPressure.validate(pressure, "Pressure", "psi");
 }
 void HydraulicPump::validateFluidTemp(const double fluidTemp)
 {
-    if (!std::isfinite(fluidTemp) || fluidTemp < kMinValidFluidTemperature || fluidTemp > kMaxValidFluidTemperature)
-    {
-        throw std::out_of_range("Fluid Temperature Must Be a Finite Number Between " + formatNumber(kMinValidFluidTemperature) + " Degrees Celsius and " + formatNumber(kMaxValidFluidTemperature) + " Degrees Celsius");
-    }
+    kValidFluidTemp.validate(fluidTemp, "Fluid Temperature", "Degrees Celsius");
 }

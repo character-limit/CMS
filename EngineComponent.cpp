@@ -82,15 +82,9 @@ void EngineComponent::assessSpecific(StatusReport& report) const
 //validation
 void EngineComponent::validateOilTemp(const double oilTemp)
 {
-    if (!std::isfinite(oilTemp) || oilTemp < kMinValidOilTemp || oilTemp > kMaxValidOilTemp)
-    {
-        throw std::out_of_range("Oil Temperature Must Be a Finite Number Between " + formatNumber(kMinValidOilTemp) + " Degrees Celsius and " + formatNumber(kMaxValidOilTemp) + " Degrees Celsius");
-    }
+    kValidOilTemp.validate(oilTemp, "Oil Temperature", "Degrees Celsius");
 }
 void EngineComponent::validateOilPressure(const double oilPressure)
 {
-    if (!std::isfinite(oilPressure) || oilPressure < kMinValidOilPressure || oilPressure > kMaxValidOilPressure)
-    {
-        throw std::out_of_range("Oil Pressure Must Be a Finite Number Between " + formatNumber(kMinValidOilPressure) + " psi and " + formatNumber(kMaxValidOilPressure) + " psi");
-    }
+    kValidOilPressure.validate(oilPressure, "Oil Pressure", "psi");
 }
