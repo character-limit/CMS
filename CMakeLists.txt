@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 4.2)
 project(CMS)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # GoogleTest requires at least C++17
 set(CMAKE_CXX_STANDARD 20)

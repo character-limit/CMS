@@ -1,0 +1,170 @@
+@startuml
+title Class Diagram
+enum "Status" as C_0012483481743056998927
+enum C_0012483481743056998927 {
+Normal
+Unknown
+MaintenanceRequired
+}
+class "StatusReport" as C_0012532976675909715825
+class C_0012532976675909715825 {
++getMessages() const : const std::vector<std::string> &
++getStatus() const : Status
++raise(Status newSt...) : void
++requiresAttention() const : bool
+__
+-messages_ : std::vector<std::string>
+}
+abstract "Component" as C_0012021292812520796288
+abstract C_0012021292812520796288 {
++Component(std::string ...) : void
++Component(const Compon...) = deleted : void
++~Component() constexpr = default : void
+..
++operator=(const Compon...) = deleted : Component &
+..
+{abstract} -assessSpecific(StatusReport...) const = 0 : void
++assessStatus() const : StatusReport
++description() const : std::string
++getHoursSinceService() const : Hours
++getId() const : const std::string &
++getName() const : const std::string &
++logHours(Hours amount) : void
++recordService() : void
+{abstract} -serviceInterval() const = 0 : Hours
++setName(std::string ...) : void
+{abstract} +typeName() const = 0 : std::string
+{static} +validateHoursSinceService(Hours hours) : void
+{static} +validateHoursToLog(Hours amount) : void
+{static} +validateId(const std::s...) : void
+{static} +validateName(const std::s...) : void
+__
+-hoursSinceService_ : Hours
+-id_ : std::string
+-name_ : std::string
+}
+class "ComponentReport" as C_0010941121672308438810
+class C_0010941121672308438810 {
+__
+}
+class "ComponentMonitor" as C_0014823582949537263094
+class C_0014823582949537263094 {
++add(std::unique_...) : void
++allReports() const : std::vector<ComponentReport>
++find(const std::s...) const : Component *
++remove(const std::s...) : bool
++size() const : std::size_t
+__
+}
+class "CommandLineInterface" as C_0004187760662541435907
+class C_0004187760662541435907 {
++CommandLineInterface(ComponentMon...) : void
+..
++run() const : void
+__
+-in_ : std::istream &
+-out_ : std::ostream &
+}
+class "Range" as C_0001310159879970926354
+class C_0001310159879970926354 {
++Range(const double...) : void
+..
++getMax() constexpr const : double
++getMin() constexpr const : double
++validate(double value...) const : void
+__
+-max_ : double
+-min_ : double
+}
+class "EngineComponent" as C_0017886973702133420374
+class C_0017886973702133420374 {
++EngineComponent(std::string ...) : void
+..
+-assessSpecific(StatusReport...) const : void
++description() const : std::string
++getOilPressure() const : std::optional<double>
++getOilTemp() const : std::optional<double>
+-serviceInterval() const : Hours
++setOilPressure(double oilPr...) : void
++setOilTemp(double oilTemp) : void
++typeName() const : std::string
+{static} +validateOilPressure(double oilPr...) : void
+{static} +validateOilTemp(double oilTemp) : void
+__
+{static} +kMaxNormalOilPressure : const double
+{static} +kMaxNormalOilTemp : const double
+{static} +kMinNormalOilPressure : const double
+{static} +kServiceInterval : const Hours
+-oilPressure_ : std::optional<double>
+-oilTemp_ : std::optional<double>
+}
+class "HydraulicPump" as C_0000740486742095946040
+class C_0000740486742095946040 {
++HydraulicPump(std::string ...) : void
+..
+-assessSpecific(StatusReport...) const : void
++description() const : std::string
++getFluidTemp() const : std::optional<double>
++getPressure() const : std::optional<double>
+-serviceInterval() const : Hours
++setFluidTemp(double fluid...) : void
++setPressure(double pressure) : void
++typeName() const : std::string
+{static} +validateFluidTemp(double fluid...) : void
+{static} +validatePressure(double pressure) : void
+__
+-fluidTemp_ : std::optional<double>
+{static} +kMaxNormalFluidTemperature : const double
+{static} +kMinNormalPressure : const double
+{static} +kServiceInterval : const Hours
+-pressure_ : std::optional<double>
+}
+class "LandingGearComponent" as C_0012321240365160064186
+class C_0012321240365160064186 {
++LandingGearComponent(std::string ...) : void
+..
+-assessSpecific(StatusReport...) const : void
++description() const : std::string
++getCyclesSinceService() const : long
++getTyrePressure() const : std::optional<double>
++recordCycle() : void
++recordService() : void
+-serviceInterval() const : Hours
++setTyrePressure(double tyreP...) : void
++typeName() const : std::string
+{static} +validateCycles(long cycles) : void
+{static} +validateTyrePressure(double tyreP...) : void
+__
+-cyclesSinceService_ : long
+{static} +kCycleLimit : const long
+{static} +kMinNormalTyrePressure : const double
+{static} +kServiceInterval : const Hours
+-tyrePressure_ : std::optional<double>
+}
+C_0012532976675909715825 o-- C_0012483481743056998927 : -status_
+C_0012021292812520796288 ..> C_0012532976675909715825
+C_0010941121672308438810 --> C_0012021292812520796288 : +component
+C_0010941121672308438810 o-- C_0012532976675909715825 : +report
+C_0014823582949537263094 ..> C_0010941121672308438810
+C_0014823582949537263094 *-- C_0012021292812520796288 : -components_
+C_0004187760662541435907 ..> C_0012021292812520796288
+C_0004187760662541435907 ..> C_0017886973702133420374
+C_0004187760662541435907 ..> C_0012321240365160064186
+C_0004187760662541435907 ..> C_0000740486742095946040
+C_0004187760662541435907 ..> C_0012532976675909715825
+C_0004187760662541435907 --> C_0014823582949537263094 : -monitor_
+C_0017886973702133420374 ..> C_0012532976675909715825
+C_0017886973702133420374 --> C_0001310159879970926354 : +kValidOilTemp
+C_0017886973702133420374 --> C_0001310159879970926354 : +kValidOilPressure
+C_0012021292812520796288 <|-- C_0017886973702133420374
+C_0000740486742095946040 ..> C_0012532976675909715825
+C_0000740486742095946040 --> C_0001310159879970926354 : +kValidPressure
+C_0000740486742095946040 --> C_0001310159879970926354 : +kValidFluidTemp
+C_0012021292812520796288 <|-- C_0000740486742095946040
+C_0012321240365160064186 ..> C_0012532976675909715825
+C_0012321240365160064186 --> C_0001310159879970926354 : +kValidTyrePressure
+C_0012021292812520796288 <|-- C_0012321240365160064186
+
+'Generated with clang-uml, version 0.6.3
+'LLVM version clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+@enduml

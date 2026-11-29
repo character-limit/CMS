@@ -1,0 +1,33 @@
+compilation_database_dir: cmake-build-debug
+output_directory: diagrams
+
+diagrams:
+  cms_class:
+    type: class
+    glob:
+      - "*.cpp"
+    generate_method_arguments: abbreviated
+    include_relations_also_as_members: false
+
+    relationship_hints:
+      std::vector: composition
+
+    include:
+      paths:
+        - .
+
+    exclude:
+      namespaces:
+        - std
+      paths:
+        - Tests
+        - cmake-build-debug
+      elements:
+        - r: '.*InputEnded.*'
+        - type: method
+          name:
+            r: 'CommandLineInterface::(add|update|log|record|remove|view|status|show|create|input|read|print).*'
+
+    plantuml:
+      before:
+        - 'title Class Diagram'
