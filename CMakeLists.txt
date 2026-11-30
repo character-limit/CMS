@@ -49,10 +49,13 @@ add_executable(tests Tests/tests.cpp ${CORE_SOURCES}
 target_include_directories(tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(tests GTest::gtest_main)
 
+add_executable(benchmark Benchmark/benchmark.cpp ${CORE_SOURCES})
+
 include(GoogleTest)
 gtest_discover_tests(tests)
 
 if (MINGW)
     target_link_options(CMS PRIVATE -static)
     target_link_options(tests PRIVATE -static)
+    target_link_options(benchmark PRIVATE -static)
 endif()
